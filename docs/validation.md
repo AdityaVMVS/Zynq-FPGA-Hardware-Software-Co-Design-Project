@@ -16,7 +16,7 @@ The screenshots do not show a complete run of the current automated test. Its ex
 
 The userspace test compiles with GCC using `-std=c11 -Wall -Wextra -Werror -O2`. Its missing-device path reports an error and returns a nonzero status.
 
-Run `python tools/check_sources.py` from the repository root to check IP file references, the block design's device/version and IP identity, the `0x43C00000`/64 KiB address mapping, and consistency between the loadable and built-in driver sources. This is a source consistency check, not a hardware simulation.
+Run `python tools/check_sources.py` from the repository root to check IP file references, the block design's device/version and IP identity, the `0x43C00000`/64 KiB address mapping, and consistency between the loadable and built-in driver sources. This is a source consistency check, not a hardware simulation. The built-in driver copy is stored with CRLF line endings; the checker compares content with line endings normalised, and all three checks pass on a Linux checkout.
 
 ## Image-size comparison
 

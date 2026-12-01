@@ -21,7 +21,10 @@ assert int(segment["offset"], 16) == 0x43C00000
 assert segment["range"] == "64K"
 driver = root / "software/linux/chardev/multiply.c"
 builtin = root / "software/linux/builtin/multiplier_driver/multiplier.c"
-assert driver.read_bytes() == builtin.read_bytes(), "Built-in source copy drifted"
+# The built-in copy is kept byte-for-byte as recovered (CRLF); compare content only.
+def normalized(path):
+    return path.read_bytes().replace(b"\r\n", b"\n")
+assert normalized(driver) == normalized(builtin), "Built-in source copy drifted"
 print(f"PASS: {len(files)} IP file references exist; BD/IP VLNV {vlnv} matches")
 print("PASS: device/tool metadata and BD mapping 0x43C00000/64K match")
 print("PASS: reconstructed built-in source matches canonical Lab 6 driver")
