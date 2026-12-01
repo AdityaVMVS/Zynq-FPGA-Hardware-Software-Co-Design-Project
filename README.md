@@ -5,7 +5,7 @@ A custom 32-bit multiplier is implemented in the programmable logic of a Zynq-70
 **Target:** Digilent ZYBO Z7-10 (`xc7z010clg400-1`, dual Cortex-A9 PS at 667 MHz, PL fabric clock 100 MHz).
 **Tools:** Vivado 2023.1, Vitis (standalone BSP), PetaLinux 2023.1, Verilog, C, Python 3 (source checker).
 
-The project was built as the ECEN 749 lab sequence (Labs 1–7); the original reports are kept in [docs/reports](docs/reports/). It does not claim that a syscall-based multiply is faster than a CPU multiply instruction. The point is the complete hardware/software path.
+The project was built as the ECEN 749 lab sequence (Labs 1–7); the reports were used as source material for this documentation and are not included. It does not claim that a syscall-based multiply is faster than a CPU multiply instruction. The point is the complete hardware/software path.
 
 ## Architecture
 
@@ -90,8 +90,7 @@ petalinux/            Recipe draft and notes (not a buildable project)
 examples/gpio/        MicroBlaze GPIO programs from Labs 1-2
 docs/
   validation.md       Recorded results and outstanding checks
-  evidence/           Screenshots and transcribed excerpts, by lab
-  reports/            Original lab reports (PDF)
+  evidence/           Screenshots from the lab runs and transcribed excerpts, by lab
 tools/check_sources.py
 ```
 
@@ -149,7 +148,7 @@ Expected final line: `289 cases: 289 passed, 0 failed`. The `mmio` and `chardev`
 | Kernel MMIO | [Lab 5](docs/evidence/lab5/report-image1.png) | 7 and 2 written, 14 read back | One operand pair |
 | Character driver | [Lab 6](docs/evidence/lab6/) | Registration, source, interactive tests | Not a complete automated-test transcript |
 | Built-in registration | [Lab 7](docs/evidence/lab7/report-image1.png), [excerpt](docs/evidence/lab7/boot-registration-excerpt.txt) | Driver messages printed during kernel init (major 244) | Original kernel tree/config missing |
-| Image size | [Lab 7](docs/evidence/lab7/report-image2.png), [CSV](docs/evidence/lab7/image-sizes.csv) | `image.ub` 17,616,680 B to 16,514,804 B after disabling networking, multimedia and sound: 1,101,876 B (about 1.05 MiB) | Whole-image size; does not isolate which option saved what. The Lab 7 report states about 1 KB, which does not match its own screenshot |
+| Image size | [Lab 7](docs/evidence/lab7/report-image2.png), [CSV](docs/evidence/lab7/image-sizes.csv) | `image.ub` 17,616,680 B to 16,514,804 B after disabling networking, multimedia and sound: 1,101,876 B (about 1.05 MiB) | Whole-image size; does not isolate which option saved what. The original Lab 7 write-up quoted about 1 KB, which does not match its own screenshot |
 | `check_sources.py` | Run in this repository | 12 IP file references, VLNV, address map and driver-copy consistency pass | Source consistency only; no simulation or build |
 | `devtest.c` host build | `gcc -Wall -Wextra -Werror` | Compiles cleanly; fails with an error when the device is absent | No hardware access |
 
@@ -174,4 +173,4 @@ Expected final line: `289 cases: 289 passed, 0 failed`. The `mmio` and `chardev`
 
 ## Attribution and licensing
 
-Lab sequence and reports: ECEN 749. See [LICENSE](LICENSE) for the repository license. Xilinx-generated files (IP template, BSP application and platform code) and GPL-declared Linux modules keep their original notices; the repository license does not override them.
+Developed as part of the ECEN 749 lab sequence; the original lab reports are not published here. See [LICENSE](LICENSE) for the repository license. Xilinx-generated files (IP template, BSP application and platform code) and GPL-declared Linux modules keep their original notices; the repository license does not override them.

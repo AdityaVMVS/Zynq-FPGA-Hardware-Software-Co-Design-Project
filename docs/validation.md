@@ -1,6 +1,6 @@
 # Validation and remaining work
 
-The project was tested in stages: bare-metal register access, Linux boot, kernel MMIO, character-device access, and built-in driver registration. The lab reports and screenshots document those stages.
+The project was tested in stages: bare-metal register access, Linux boot, kernel MMIO, character-device access, and built-in driver registration. Screenshots captured during the lab runs, kept in `docs/evidence/`, document those stages. The original lab reports are not published because they contain student identifiers.
 
 ## Recorded results
 
